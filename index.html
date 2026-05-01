@@ -1,0 +1,135 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B.Tech Student Grade Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>B.Tech Student Grade Calculator & CGPA Dashboard</h1>
+        <p>Indian Engineering University Grading System</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Subject Entry Form -->
+        <section class="card">
+            <h2>Add Subject</h2>
+
+            <form id="subjectForm">
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label>Subject Name</label>
+                        <input type="text" id="subjectName" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label>Credit Hours</label>
+                        <input type="number" id="credits" min="1" max="4" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label>Marks Obtained</label>
+                        <input type="number" id="marks" min="0" max="100" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label>Grade</label>
+                        <select id="grade" disabled>
+                            <option>Auto Calculated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Add Subject</button>
+            </form>
+        </section>
+
+        <!-- SGPA Dashboard -->
+        <section class="dashboard-grid">
+
+            <!-- SGPA Progress -->
+            <div class="card progress-card">
+                <h2>Current SGPA</h2>
+
+                <div class="progress-circle">
+                    <div class="inner-circle">
+                        <span id="sgpaValue">0.00</span>
+                    </div>
+                </div>
+
+                <p id="statusText">No Data</p>
+            </div>
+
+            <!-- CGPA Tracker -->
+            <div class="card">
+                <h2>CGPA Tracker</h2>
+
+                <div class="cgpa-box">
+                    <input type="number" step="0.01" id="previousSGPA" placeholder="Enter Previous Semester SGPA" />
+                    <button id="addSGPA" class="btn">Add SGPA</button>
+                </div>
+
+                <div class="cgpa-result">
+                    <h3>CGPA: <span id="cgpaValue">0.00</span></h3>
+                </div>
+
+                <ul id="semesterList"></ul>
+            </div>
+
+        </section>
+
+        <!-- Subjects Table -->
+        <section class="card">
+            <h2>Subjects Overview</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Credits</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                            <th>Points</th>
+                            <th>Contribution</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="subjectTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Grade Card -->
+        <section class="card grade-card">
+            <h2>Printable Grade Card</h2>
+
+            <div id="gradeCardContent">
+                <h3>B.Tech Semester Grade Report</h3>
+
+                <div id="gradeCardSubjects"></div>
+
+                <div class="final-summary">
+                    <p><strong>Final SGPA:</strong> <span id="finalSGPA">0.00</span></p>
+                    <p><strong>Overall CGPA:</strong> <span id="finalCGPA">0.00</span></p>
+                    <p><strong>Academic Status:</strong> <span id="academicStatus">N/A</span></p>
+                </div>
+            </div>
+
+            <button id="exportBtn" class="btn export-btn">Export Grade Card</button>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

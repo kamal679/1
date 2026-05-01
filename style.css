@@ -1,0 +1,250 @@
+/* style.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background: #0D2B4E;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 5px solid #F57F17;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #ddd;
+}
+
+/* Layout */
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+    margin-bottom: 20px;
+    color: #0D2B4E;
+}
+
+/* Form */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.input-group input,
+.input-group select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.btn {
+    margin-top: 20px;
+    background: #F57F17;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #d96d12;
+}
+
+/* Dashboard */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* Progress Circle */
+.progress-card {
+    text-align: center;
+}
+
+.progress-circle {
+    width: 180px;
+    height: 180px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: conic-gradient(#F57F17 0deg, #F57F17 0deg, #ddd 0deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: rotateCircle 1s ease;
+}
+
+.inner-circle {
+    width: 130px;
+    height: 130px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inner-circle span {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #0D2B4E;
+}
+
+@keyframes rotateCircle {
+    from {
+        transform: rotate(-90deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+/* Table */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #0D2B4E;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.pass {
+    color: green;
+    font-weight: bold;
+}
+
+.fail {
+    color: red;
+    font-weight: bold;
+}
+
+.delete-btn {
+    background: crimson;
+    color: white;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* CGPA */
+.cgpa-box {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cgpa-box input {
+    flex: 1;
+    padding: 10px;
+}
+
+.cgpa-result {
+    margin-top: 20px;
+}
+
+#semesterList {
+    margin-top: 15px;
+    list-style: none;
+}
+
+#semesterList li {
+    padding: 8px;
+    background: #f1f1f1;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+/* Grade Card */
+.grade-card h3 {
+    margin-bottom: 20px;
+}
+
+.final-summary p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.export-btn {
+    width: 100%;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .progress-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .inner-circle {
+        width: 110px;
+        height: 110px;
+    }
+
+    .inner-circle span {
+        font-size: 1.5rem;
+    }
+
+    table {
+        font-size: 0.85rem;
+    }
+}
